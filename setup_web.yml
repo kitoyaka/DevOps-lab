@@ -1,0 +1,18 @@
+---
+- name: Setup Web Server on Clone
+  hosts: webservers
+  become: yes
+  tasks:
+    - name: Install Nginx and PHP
+      apt:
+        name:
+          - nginx
+          - php
+        state: present
+        update_cache: yes
+
+    - name: Enable and start Nginx service
+      systemd:
+        name: nginx
+        enabled: yes
+        state: started
